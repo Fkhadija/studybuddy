@@ -1,25 +1,34 @@
-import logo from './logo.svg';
-import './App.css';
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AppProvider } from "./context/AppContext";
+import Navbar from "./components/Navbar";
+import Dashboard from "./pages/Dashboard";
+import Tasks from "./pages/Tasks";
+import Skills from "./pages/Skills";
+import Profile from "./pages/Profile";
+import Login from "./pages/Login";
+import AnimatedBackground from "./components/AnimatedBackground"; // 👈 import here
 
-function App() {
+export default function App(){
+  const userLoggedIn = true; // branche Firebase plus tard
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <AppProvider>
+      <BrowserRouter>
+        {/* Background Layers */}
+        <div className="bg-stars"></div>
+        <div className="bg-animated"></div>
+
+        <Navbar />
+        <Routes>
+          <Route path="/" element={<Navigate to="/dashboard" replace />} />
+          <Route path="/dashboard" element={userLoggedIn ? <Dashboard /> : <Navigate to="/login" replace />} />
+          <Route path="/tasks" element={userLoggedIn ? <Tasks /> : <Navigate to="/login" replace />} />
+          <Route path="/skills" element={userLoggedIn ? <Skills /> : <Navigate to="/login" replace />} />
+          <Route path="/profile" element={userLoggedIn ? <Profile /> : <Navigate to="/login" replace />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AppProvider>
   );
 }
-
-export default App;

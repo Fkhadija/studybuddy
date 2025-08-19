@@ -1,0 +1,56 @@
+.planet {
+  position: fixed;
+  border-radius: 50%;
+  z-index: -1;
+  opacity: 0.85;
+  mix-blend-mode: screen; /* makes them glow nicely */
+}
+
+/* Planet 1: small purple planet */
+.planet1 {
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle at 30% 30%, #8b5cf6, #4f46e5);
+  top: 10%;
+  left: 15%;
+  animation: floatPlanet1 40s linear infinite alternate;
+}
+
+/* Planet 2: medium cyan planet */
+.planet2 {
+  width: 160px;
+  height: 160px;
+  background: radial-gradient(circle at 40% 40%, #22d3ee, #0ea5e9);
+  bottom: 20%;
+  right: 10%;
+  animation: floatPlanet2 50s linear infinite alternate-reverse;
+}
+
+/* Planet 3: small pink planet */
+.planet3 {
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle at 30% 30%, #f472b6, #db2777);
+  top: 60%;
+  left: 70%;
+  animation: floatPlanet3 45s linear infinite alternate;
+}
+
+/* Planet floating animations */
+@keyframes floatPlanet1 {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  50%  { transform: translate(30px, -20px) rotate(15deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+@keyframes floatPlanet2 {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  50%  { transform: translate(-40px, 25px) rotate(20deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
+
+@keyframes floatPlanet3 {
+  0%   { transform: translate(0px, 0px) rotate(0deg); }
+  50%  { transform: translate(25px, 15px) rotate(-10deg); }
+  100% { transform: translate(0px, 0px) rotate(0deg); }
+}
